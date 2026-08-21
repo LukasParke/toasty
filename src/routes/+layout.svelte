@@ -1,10 +1,15 @@
 <script lang="ts">
 	import '../app.css';
-	
+	import { ws } from '$lib/model/workspace.svelte';
+	import { onMount } from 'svelte';
+
 	let { children } = $props();
+
+	onMount(() => {
+		ws.loadLocal();
+	});
 </script>
 
-<!-- Added dark class to html for dark mode as primary theme -->
-<div class="dark min-h-screen bg-background text-foreground">
+<div class="min-h-screen bg-background text-foreground">
 	{@render children()}
 </div>

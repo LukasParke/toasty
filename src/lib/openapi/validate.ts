@@ -240,24 +240,24 @@ export function validateWorkspace(state: ContentState): ValidationIssue[] {
             });
           }
         }
-        for (const requirement of doc.security) {
-          for (const [schemeName] of Object.entries(requirement)) {
-            if (!doc.securitySchemes[schemeName]) {
-              add({
-                severity: "error",
-                code: "unknown-security-scheme",
-                message: `${doc.name}: security requirement references undefined scheme "${schemeName}"`,
-                documentId: doc.id,
-              });
-            }
-          }
+      }
+    }
+
+    // document-level: security requirements must reference defined schemes
+    for (const requirement of doc.security) {
+      for (const [schemeName] of Object.entries(requirement)) {
+        if (!doc.securitySchemes[schemeName]) {
+          add({
+            severity: "error",
+            code: "unknown-security-scheme",
+            message: `${doc.name}: security requirement references undefined scheme "${schemeName}"`,
+            documentId: doc.id,
+          })
         }
       }
     }
   }
 
-  const severityRank = { error: 0, warning: 1 } as const;
-  return issues.sort(
-    (a, b) => severityRank[a.severity] - severityRank[b.severity],
-  );
+  const severityRank = { error: 0, warning: 1 } as const
+  return issues.sort((a, b) => severityRank[a.severity] - severityRank[b.severity])
 }

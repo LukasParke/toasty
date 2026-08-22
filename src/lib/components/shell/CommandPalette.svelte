@@ -1,9 +1,20 @@
 <script lang="ts">
 	import { ws } from '$lib/model/workspace.svelte'
 	import { fuzzyFilter, fuzzyScore } from '$lib/utils/fuzzy'
-	import { Plus, FilePlus2, Upload, Undo2, Redo2, ArrowRight, Search, AlertTriangle, CheckCircle2, XCircle, Braces } from 'lucide-svelte'
+	import Plus from 'lucide-svelte/icons/plus'
+import FilePlus2 from 'lucide-svelte/icons/file-plus'
+import Upload from 'lucide-svelte/icons/upload'
+import Undo2 from 'lucide-svelte/icons/undo-2'
+import Redo2 from 'lucide-svelte/icons/redo-2'
+import ArrowRight from 'lucide-svelte/icons/arrow-right'
+import Search from 'lucide-svelte/icons/search'
+import AlertTriangle from 'lucide-svelte/icons/triangle-alert'
+import CheckCircle2 from 'lucide-svelte/icons/circle-check'
+import XCircle from 'lucide-svelte/icons/circle-x'
+import Braces from 'lucide-svelte/icons/braces'
 	import type { ComponentType, SvelteComponentTyped } from 'svelte'
-	import type { IconProps } from 'lucide-svelte'
+	import type { IconProps } from "lucide-svelte";
+
 	let {
 		open,
 		onClose,

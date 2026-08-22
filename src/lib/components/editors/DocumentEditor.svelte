@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { X, Trash2 } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
+import Trash2 from 'lucide-svelte/icons/trash-2'
 	import { ws } from "$lib/model/workspace.svelte"
 	import { OPENAPI_VERSION_LIST } from "$lib/openapi/versions"
 	import type { DocumentEntity, SecurityScheme, ServerEntry, SecurityRequirement } from "$lib/model/types"

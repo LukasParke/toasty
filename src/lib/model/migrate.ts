@@ -67,6 +67,10 @@ export function templateFor(kind: KindTag): SchemaValue {
 			return { kind: "object", properties: templateProperties() }
 		case "not":
 			return { kind: "not", value: { kind: "string" } }
+		case "oneOf":
+		case "anyOf":
+		case "allOf":
+			return { kind, options: [] }
 		default:
 			return { kind } as SchemaValue
 	}
@@ -168,6 +172,9 @@ export function migrateKind(old: SchemaValue, kind: KindTag): SchemaValue {
 				return { ...meta, kind, options: [old.value] } as SchemaValue
 			}
 			if (old.kind === "array" || old.kind === "object") {
+				return { ...meta, kind, options: [stripMeta(old)] } as SchemaValue
+			}
+			if (old.kind !== 'ref') {
 				return { ...meta, kind, options: [stripMeta(old)] } as SchemaValue
 			}
 			return { ...base, ...meta } as SchemaValue

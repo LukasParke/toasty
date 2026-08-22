@@ -2,7 +2,8 @@
 	import { ws } from '$lib/model/workspace.svelte'
 	import { fuzzyFilter } from '$lib/utils/fuzzy'
 	import { METHOD_BADGE } from '$lib/ui/methods'
-	import { Plus, FilePlus2 } from 'lucide-svelte'
+	import Plus from 'lucide-svelte/icons/plus'
+import FilePlus2 from 'lucide-svelte/icons/file-plus'
 	import type { HttpMethod, PathEntity } from '$lib/model/types'
 	import VirtualList from '$lib/components/common/VirtualList.svelte'
 

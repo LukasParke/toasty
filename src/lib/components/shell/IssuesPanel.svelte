@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition'
-	import { XCircle, AlertTriangle, CheckCircle2, X } from 'lucide-svelte'
+	import XCircle from 'lucide-svelte/icons/circle-x'
+import AlertTriangle from 'lucide-svelte/icons/triangle-alert'
+import CheckCircle2 from 'lucide-svelte/icons/circle-check'
+import X from 'lucide-svelte/icons/x'
 	import { ws } from '$lib/model/workspace.svelte'
 	import type { ValidationIssue } from '$lib/model/types'
 

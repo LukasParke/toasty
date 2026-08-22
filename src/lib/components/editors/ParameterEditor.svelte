@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { X, Trash2 } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
+import Trash2 from 'lucide-svelte/icons/trash-2'
 	import { ws } from "$lib/model/workspace.svelte"
 	import type { ParameterEntity } from "$lib/model/types"
 	import SchemaValueEditor from "./SchemaValueEditor.svelte"

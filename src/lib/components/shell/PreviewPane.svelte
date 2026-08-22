@@ -3,7 +3,9 @@
 	import { generateSpec, generateEntityFragment, serializeSpec } from '$lib/openapi/generate'
 	import { highlightSpec } from '$lib/utils/highlight'
 	import type { ContentState } from '$lib/model/types'
-	import { Copy, Check, Download } from 'lucide-svelte'
+	import Copy from 'lucide-svelte/icons/copy'
+import Check from 'lucide-svelte/icons/check'
+import Download from 'lucide-svelte/icons/download'
 
 	let format = $state<'yaml' | 'json'>('yaml')
 	let scope = $state<'selection' | 'document'>('document')

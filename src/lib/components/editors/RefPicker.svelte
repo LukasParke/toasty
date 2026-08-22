@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
 	import { fuzzyFilter } from '$lib/utils/fuzzy'
 	import { ws } from '$lib/model/workspace.svelte'
 

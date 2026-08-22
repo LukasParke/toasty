@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { X } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
 	import { ws } from "$lib/model/workspace.svelte"
 	import type { OperationEntity, ResponseEntry, SchemaValue } from "$lib/model/types"
 	import SchemaValueEditor from "./SchemaValueEditor.svelte"

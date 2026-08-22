@@ -258,14 +258,14 @@ function mediaTypeMapToOpenApi(
 function parameterToOpenApi(ctx: GenCtx, parameterId: EntityId): SpecObject {
   const parameter = ctx.state.parameters[parameterId];
   if (!parameter) return { $ref: "#/components/parameters/UNKNOWN" };
+  const pointer = refPointer(ctx, parameterId, undefined);
   if (ctx.version === "2.0") {
-    return {
-      $ref: `#/parameters/${escapePointerToken(parameter.name)}`,
-    };
+    // same-file pointers remap to the legacy top-level section; cross-file keep relative form
+    if (pointer.startsWith("#/")) {
+      return { $ref: pointer.replace("#/components/parameters/", "#/parameters/") };
+    }
   }
-  return {
-    $ref: `#/components/parameters/${escapePointerToken(parameter.name)}`,
-  };
+  return { $ref: pointer };
 }
 
 function operationToOpenApi(
@@ -425,6 +425,12 @@ export function generateSpec(state: ContentState, docId: EntityId): SpecObject {
           if (type) entry.type = type;
           const items = parameterTypeV2Items(parameter.value, ctx);
           if (items) entry.items = items;
+          const constraints = (parameter.value as { constraints?: Record<string, unknown> }).constraints;
+          for (const key of ["format", "minimum", "maximum", "maxLength", "minLength", "pattern"]) {
+            const constraintValue = constraints?.[key];
+            if (constraintValue !== undefined) entry[key] = constraintValue;
+          }
+          if (parameter.value.kind === "enum") entry.enum = [...parameter.value.values];
         } else {
           entry.schema = schemaToOpenApi(parameter.value, ctx);
         }
@@ -502,6 +508,9 @@ export function serializeSpec(spec: SpecObject, format: FileFormat): string {
 }
 
 export function specFileName(documentName: string, format: FileFormat): string {
+  if (!/\.(yaml|yml|json)$/i.test(documentName)) {
+    return `${documentName}.${format}`;
+  }
   return documentName.replace(
     /\.(yaml|yml|json)$/i,
     format === "json" ? ".json" : ".yaml",

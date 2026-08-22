@@ -101,7 +101,7 @@ export class WorkspaceStore {
   future = $state<HistoryEntry[]>([]);
   dirty = $state(false);
 
-  private pending: PendingTxn | null = null;
+  pending: PendingTxn | null = null;
   private persistTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {

@@ -17,20 +17,18 @@
 	import { generateSpec, serializeSpec } from '$lib/openapi/generate'
 	import { desktop, isDesktop } from '$lib/desktop/tauri'
 	import { onMount } from 'svelte'
-	import {
-		Search,
-		FolderOpen,
-		Save,
-		Upload,
-		Undo2,
-		Redo2,
-		PanelLeft,
-		PanelRight,
-		LoaderCircle,
-		Flame,
-		Plus,
-		ChefHat,
-	} from 'lucide-svelte'
+	import Search from 'lucide-svelte/icons/search'
+import FolderOpen from 'lucide-svelte/icons/folder-open'
+import Save from 'lucide-svelte/icons/save'
+import Upload from 'lucide-svelte/icons/upload'
+import Undo2 from 'lucide-svelte/icons/undo-2'
+import Redo2 from 'lucide-svelte/icons/redo-2'
+import PanelLeft from 'lucide-svelte/icons/panel-left'
+import PanelRight from 'lucide-svelte/icons/panel-right'
+import LoaderCircle from 'lucide-svelte/icons/loader-circle'
+import Flame from 'lucide-svelte/icons/flame'
+import Plus from 'lucide-svelte/icons/plus'
+import ChefHat from 'lucide-svelte/icons/chef-hat'
 
 	let paletteOpen = $state(false)
 	let viewMode = $state<'edit' | 'map'>('edit')

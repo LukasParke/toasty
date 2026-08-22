@@ -3,7 +3,10 @@
 	import { collectRefs } from '$lib/model/walk'
 	import type { ContentState, EntityId, HttpMethod } from '$lib/model/types'
 	import { METHOD_BADGE } from '$lib/ui/methods'
-	import { Crosshair, Minus, Plus, RotateCcw } from 'lucide-svelte'
+	import Crosshair from 'lucide-svelte/icons/crosshair'
+import Minus from 'lucide-svelte/icons/minus'
+import Plus from 'lucide-svelte/icons/plus'
+import RotateCcw from 'lucide-svelte/icons/rotate-ccw'
 
 	interface MapNode {
 		id: EntityId
@@ -226,6 +229,8 @@
 	let panStart = $state({ x: 0, y: 0, tx: 0, ty: 0 })
 
 	function startPan(event: PointerEvent) {
+		// let node clicks pass through — panning is for the background only
+		if ((event.target as Element).closest('g[role="button"]')) return
 		panning = true
 		panStart = { x: event.clientX, y: event.clientY, tx, ty }
 		;(event.currentTarget as Element).setPointerCapture(event.pointerId)

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { X, Trash2 } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
+import Trash2 from 'lucide-svelte/icons/trash-2'
 	import { ws } from "$lib/model/workspace.svelte"
 	import type { ComponentEntity } from "$lib/model/types"
 	import SchemaValueEditor from "./SchemaValueEditor.svelte"
@@ -14,6 +15,7 @@
 <div class="space-y-4">
 	<div class="flex items-center gap-2">
 		<input
+			aria-label="Schema name"
 			class={`${inputCls} max-w-64 font-mono font-medium`}
 			value={component.name}
 			onchange={(event) => {

@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { X, GripVertical, ArrowUpRight } from 'lucide-svelte'
+	import X from 'lucide-svelte/icons/x'
+import GripVertical from 'lucide-svelte/icons/grip-vertical'
+import ArrowUpRight from 'lucide-svelte/icons/arrow-up-right'
 	import RefPicker from "./RefPicker.svelte"
 	import SchemaValueEditor from "./SchemaValueEditor.svelte"
 	import { ws } from "$lib/model/workspace.svelte"
@@ -441,7 +443,7 @@
 				>
 					<div class="flex items-center gap-1.5 px-1.5 py-1">
 						<span class="cursor-grab select-none text-muted-foreground" title="Drag to reorder" aria-hidden="true"><GripVertical class="h-3 w-3" /></span>
-						<input class={`${inputCls} max-w-36 font-mono`} placeholder="name" value={property.name} oninput={(e) => renameProperty(index, (e.currentTarget as HTMLInputElement).value)} />
+						<input class={`${inputCls} max-w-36 font-mono`} placeholder="name" aria-label={`Property ${property.name}`} value={property.name} oninput={(e) => renameProperty(index, (e.currentTarget as HTMLInputElement).value)} />
 						<label class="flex shrink-0 items-center gap-1 text-[10px] text-muted-foreground" title="Required">
 							<input type="checkbox" checked={property.required} onchange={() => toggleRequired(index)} /> req
 						</label>

@@ -2,7 +2,12 @@
 	import { ws } from '$lib/model/workspace.svelte'
 	import { validateWorkspace } from '$lib/openapi/validate'
 	import type { ContentState } from '$lib/model/types'
-	import { XCircle, AlertTriangle, CheckCircle2, Undo2, Redo2, Flame } from 'lucide-svelte'
+	import XCircle from 'lucide-svelte/icons/circle-x'
+import AlertTriangle from 'lucide-svelte/icons/triangle-alert'
+import CheckCircle2 from 'lucide-svelte/icons/circle-check'
+import Undo2 from 'lucide-svelte/icons/undo-2'
+import Redo2 from 'lucide-svelte/icons/redo-2'
+import Flame from 'lucide-svelte/icons/flame'
 	import IssuesPanel from './IssuesPanel.svelte'
 
 	let issuesOpen = $state(false)
